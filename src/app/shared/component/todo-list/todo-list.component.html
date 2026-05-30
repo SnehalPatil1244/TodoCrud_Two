@@ -1,0 +1,12 @@
+<ul  class="list-group" *ngIf="TodoArr.length > 0 ; else notodo">
+    <li class="list-group-item d-flex justify-content-between" *ngFor="let todo of TodoArr; trackBy : trackByFun">
+        <strong>{{todo.title}}</strong>
+        <div>
+            <button (click)="onEdit(todo)" mat-mini-fab color="primary" class="mr-2"><mat-icon>edit</mat-icon></button>
+            <button (click)="onRemovetodo(todo.todoid)" mat-mini-fab color="warn" class="mr-2"><mat-icon>delete</mat-icon></button>
+        </div>
+    </li>
+</ul>
+<ng-template #notodo>
+    <p class="alert alert-info">No Todo Added Yet !!</p>
+</ng-template>
